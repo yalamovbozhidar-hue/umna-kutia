@@ -70,7 +70,7 @@ footer a{color:inherit}
   </div>
   <p class="trust">Без спам · отписване с един отговор</p>
 </main>
-<footer>Умна ученическа кутия · <a href="./">Целият комплект от 40 карти</a> · <a href="obshti-usloviya.html">Общи условия</a> · <a href="poveritelnost.html">Поверителност</a><br>Материалите са образователни и не заменят консултация с лекар или диетолог.</footer>
+<footer>Умна ученическа кутия · <a href="./">Целият комплект от 40 карти</a> · <a href="obshti-usloviya.html">Общи условия</a> · <a href="poveritelnost.html">Поверителност</a> · <a href="#" onclick="ukCookieSettings();return false;">Бисквитки</a><br>Материалите са образователни и не заменят консултация с лекар или диетолог.</footer>
 <script>
 const KEY="c4dd8e66-0fe7-45ea-a265-c6cf115db670";
 const src=new URLSearchParams(location.search).get("src")||"direct";
@@ -85,8 +85,10 @@ $("f").addEventListener("submit",async e=>{
     await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({access_key:KEY,from_name:"Умна ученическа кутия",subject:"Нов абонат – 3 безплатни рецепти","Имейл":email,"Източник":src,"Съгласие":"да",botcheck:""})});
   }catch(_){}
+  if(window.ukTrack)ukTrack("CompleteRegistration",{content_name:"3 безплатни рецепти"});
   $("f").hidden=true;$("done").hidden=false;
 });
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

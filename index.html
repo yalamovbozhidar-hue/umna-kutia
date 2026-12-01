@@ -514,7 +514,7 @@ footer a{color:var(--sub)}
 <footer>
   <div class="wrap">
     <span>Умна ученическа кутия. Свежо знание във всяка кутия.<br><small>Материалите са образователни и не заменят консултация с лекар или диетолог.</small></span>
-    <span><a href="obshti-usloviya.html">Общи условия</a> · <a href="poveritelnost.html">Поверителност</a> · Имейл: <a id="contactEmail" href="mailto:karti.official.bg@gmail.com">karti.official.bg@gmail.com</a><span id="phoneRow" hidden> · Телефон: <span id="contactPhone"></span></span></span>
+    <span><a href="obshti-usloviya.html">Общи условия</a> · <a href="poveritelnost.html">Поверителност</a> · <a href="#" onclick="ukCookieSettings();return false;">Бисквитки</a> · Имейл: <a id="contactEmail" href="mailto:karti.official.bg@gmail.com">karti.official.bg@gmail.com</a><span id="phoneRow" hidden> · Телефон: <span id="contactPhone"></span></span></span>
   </div>
 </footer>
 
@@ -616,6 +616,7 @@ $("orderForm").addEventListener("submit", async e => {
   btn.disabled = false; btn.textContent = "Изпрати поръчката";
   if (!ok) { show("bad", "<b>Поръчката не се изпрати.</b> Опитайте отново след малко или пишете на " + esc(CONFIG.email) + "."); return; }
   lastOrder = data;
+  if (window.ukTrack) ukTrack("Lead", {value: s == null ? 0 : s, currency: "EUR", content_name: data["Пакет"]});
   const gifts = p === "class" ? "" : '<br><br><b>Започнете още днес:</b> <a href="assets/b-224fc6d45c68/menu-sedmica-1.pdf" download>менюто за първата седмица</a>, <a href="assets/b-224fc6d45c68/prazna-kutia.pdf" download>таблицата „Празна кутия“</a>'
     + ($("bump").checked ? ' и <a href="assets/b-224fc6d45c68/mesechno-menu.pdf" download>месечното меню</a>' : '')
     + '. PDF версията на картите идва на имейла ви след потвърждението.';
@@ -649,7 +650,7 @@ $("sheetX").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 let sheetTimer = setTimeout(openSheet, 25000);
 addEventListener("scroll", function once(){ if (scrollY > document.body.scrollHeight * .45) { openSheet(); clearTimeout(sheetTimer); removeEventListener("scroll", once); } }, {passive:true});
-async function lead(email, source){ await send({subject: "Нов абонат – 3 безплатни рецепти", "Имейл": email, "Източник": source}); store.set("uk_sheet","1"); }
+async function lead(email, source){ await send({subject: "Нов абонат – 3 безплатни рецепти", "Имейл": email, "Източник": source}); store.set("uk_sheet","1"); if (window.ukTrack) ukTrack("CompleteRegistration", {content_name: "3 безплатни рецепти"}); }
 $("sheetForm").addEventListener("submit", async e => {
   e.preventDefault();
   const em = $("sheetEmail").value.trim();
@@ -668,5 +669,6 @@ $("leadForm").addEventListener("submit", async e => {
   $("leadForm").hidden = true; $("leadOk").hidden = false;
 });
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
